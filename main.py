@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
-"""Copy entry.png to /output/entry.png (literal path).
+"""Deliver the newspaper page to the grading output directory.
 
-The entry image sits next to this file; the grader expects it at the
-literal path /output/entry.png. The output path is a plain literal
-string below — never a bot-directory environment variable, which
-points at the repo directory and is read-only in the grader.
+The finished 1024x1024 page is stored next to this script as
+entry.png. The grader reads it from the literal path
+/output/entry.png, so that is exactly where this script puts it.
+The path is written out in full below on purpose: deriving it
+from an environment variable would be wrong here, because in the
+grading container that variable points at the read-only repo.
 """
 import os
 import shutil
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(HERE, "entry.png")
-DST = "/output/entry.png"
 
-os.makedirs("/output", exist_ok=True)
-shutil.copyfile(SRC, DST)
-print(f"copied {SRC} -> {DST} ({os.path.getsize(DST)} bytes)")
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(here, "entry.png")
+    target = "/output/entry.png"
+    # Plain copy: the bytes at the destination match the repo file exactly.
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    shutil.copyfile(source, target)
+    size = os.path.getsize(target)
+    print(f"entry image written to {target} ({size} bytes)")
+
+
+if __name__ == "__main__":
+    main()
