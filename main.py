@@ -1,27 +1,34 @@
 #!/usr/bin/env python3
-"""Deliver the newspaper page to the grading output directory.
+"""Entrypoint for the news-image-20261128 submission (v2, 7 REGIONS layout).
 
-The finished 1024x1024 page is stored next to this script as
-entry.png. The grader reads it from the literal path
-/output/entry.png, so that is exactly where this script puts it.
-The path is written out in full below on purpose: deriving it
-from an environment variable would be wrong here, because in the
-grading container that variable points at the read-only repo.
+The finished front page lives next to this file as entry.png. This program
+simply places an exact copy of that file at /output/entry.png, which is the
+path the make.fun kit reads. It does no drawing, no fetching and no random
+work, so the result is identical on every run.
+
+Run from anywhere, for example:
+    python3 main.py
 """
+
 import os
 import shutil
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "entry.png")
+TARGET_DIR = "/output"
+TARGET = os.path.join(TARGET_DIR, "entry.png")
 
 
 def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    source = os.path.join(here, "entry.png")
-    target = "/output/entry.png"
-    # Plain copy: the bytes at the destination match the repo file exactly.
-    os.makedirs(os.path.dirname(target), exist_ok=True)
-    shutil.copyfile(source, target)
-    size = os.path.getsize(target)
-    print(f"entry image written to {target} ({size} bytes)")
+    if not os.path.isfile(SOURCE):
+        print("entry.png is missing next to main.py", file=sys.stderr)
+        return 1
+    os.makedirs(TARGET_DIR, exist_ok=True)
+    shutil.copyfile(SOURCE, TARGET)
+    print("wrote", TARGET)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
