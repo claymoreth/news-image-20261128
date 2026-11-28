@@ -16,5 +16,8 @@ summary.
 - Houthi missiles and drones target Saudi Arabia, including toward
   Riyadh; most are intercepted.
 
-Built deterministically with PIL (`build_20261128.py`); `main.py`
-copies `entry.png` to `/output/entry.png`.
+Layout v2 — seven horizontal bands, one per region: a large scene
+for each region's lead story, plus all five of the region's stories
+listed, numbered 1–35 in display order. Built deterministically
+with PIL (`build_20261128_v2.py`); `main.py` copies `entry.png` to
+`/output/entry.png`.
