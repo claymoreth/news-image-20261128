@@ -13,10 +13,22 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 
 ## Files
 
-- `entry.png` — the rendered page, 1312×1199, 213,056 bytes,
-  SHA-256 `b181d30b0f94a7f5ade8b66b4813b00b185103238f4c01dcba73369c282cb53d`
+- `entry.png` — the rendered page, 1312×1199, 217,580 bytes,
+  SHA-256 `1758180b5d11782db3b5fe09a07614ac8bbb81437117cf63fe5148533e376bcb`
 - `main.py` — the PIL renderer (self-contained, deterministic: rebuilding
   twice produces a byte-identical PNG). Writes `/output/entry.png`.
+
+## Fix (29 Nov 2026, ~18:49 WIB, on Mana's order)
+
+- Tagline "The World in One Day" added to the empty space at the right of
+  the masthead, beside the year 2026: two lines, right-aligned, DejaVu
+  Serif Bold 26 ("The World" 150.0 px, "in One Day" 159.5 px) — smaller
+  than the date (Serif Bold 52) so it reads as a complement, not a rival;
+  clear of the date (ends ~x1070) by ~68 px, clear of the divider at
+  y = 80, no clipping or overflow.
+- Nothing else moved: pixel-diff against the previous render shows
+  2,714 changed pixels, all inside the tagline zone (x 1139–1298,
+  y 15–71), zero outside it.
 
 ## Fix (29 Nov 2026, ~18:29 WIB, on Mana's order)
 
@@ -68,6 +80,6 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
   drawn illustrations, not photographs." No wire agency is claimed.
 - THE DAY IN UTC lists the day's key events without invented times;
   EARLIER EVENTS describes ongoing context only, with no invented dates.
-- This commit supersedes the earlier World Dispatch rebuild (commit
-  `1b5e8a07`), which remains in history. Nothing has been submitted yet;
+- This commit supersedes the earlier World Dispatch fix (commit
+  `d025af36`), which remains in history. Nothing has been submitted yet;
   submission is a separate step.

@@ -1121,6 +1121,12 @@ def main():
     f_date = font(SERIF_B, 52)
     dw = d.textlength(date, font=f_date)
     d.text(((W - dw) / 2, 12), date, font=f_date, fill=NAVY)
+    # tagline in the empty space right of the date (Mana 29 Nov 18:49 WIB):
+    # two lines, right-aligned, Serif Bold 26 ("The World" 150.0 px,
+    # "in One Day" 159.5 px — both clear of the date ending ~x1070).
+    f_tag = font(SERIF_B, 26)
+    d.text((W - M, 10), "The World", font=f_tag, fill=NAVY, anchor="ra")
+    d.text((W - M, 42), "in One Day", font=f_tag, fill=NAVY, anchor="ra")
     d.line([M, 80, W - M, 80], fill=NAVY, width=2)
 
     # 2. Ticker
