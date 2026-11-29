@@ -16,15 +16,19 @@ summary.
 - Houthi missiles and drones target Saudi Arabia, including toward
   Riyadh; most are intercepted.
 
-Variant A — MAGAZINE COVER: one big flat scene of Taiwan's local
-elections across the top half under the masthead, with the Taiwan
-headline in a dark strip across the scene; stories 2–35 as a numbered
-two-column list below (left 2–18, right 19–35), headline plus one short
-summary line each, in the order of Mana's summary. No map, no card
-grid, no region bands. Built deterministically with PIL (`main.py`
-draws the page itself); `main.py` writes `/output/entry.png`.
+Reference layout — newspaper "Friday 27 November 2026": the
+reference front page Mana sent on 29 Nov 2026 ("gunakan layout ini
+saja, harus 100% sama"), rebuilt with Mana's 35 stories from
+Saturday 28 November 2026. Masthead across the top, big date line
+below it, a news ticker strip, region tabs with story counts, a
+"THE DAY IN WIB" time strip, hero stories 1–3, a "THE DAY IN
+NUMBERS" sidebar, story cards 4–13, briefs 14–35 in a column on the
+LEFT, the "WHERE IT HAPPENED" world map on the RIGHT, and a DATE
+CHECK footer. Headline numbers and map pins follow display order
+(hero 1–3, cards 4–13, briefs 14–35). Built deterministically with
+PIL (`main.py` draws the page itself); `main.py` writes
+`/output/entry.png`.
 
-This is variant A of three layouts built for this competition on
-Mana's order ("buat ketiganya", 29 Nov 2026): A MAGAZINE COVER, B
-WORLD DISPATCH, C MOSAIC — each packaged as its own commit on this
-repo, so Mana can pick one to submit.
+This replaces Variant A (MAGAZINE COVER, commit 35da2f0) and the
+v2 7-region band layout: Mana cancelled all three variants on
+29 Nov 2026 and ordered this reference layout instead.
