@@ -32,3 +32,15 @@ PIL (`main.py` draws the page itself); `main.py` writes
 This replaces Variant A (MAGAZINE COVER, commit 35da2f0) and the
 v2 7-region band layout: Mana cancelled all three variants on
 29 Nov 2026 and ordered this reference layout instead.
+
+Scene redraw (29 Nov 2026, on Mana's order "dari 13 headline, ganti
+semua gambar headline nya"): all 13 headline scenes (heroes 1–3 +
+cards 4–13) were redrawn in detail — a correct Taiwan flag with a
+12-ray sun, ballot box and voter queue in Taipei; the EU stars and a
+hemicycle in Brussels; a night skyline with missiles in Riyadh; a
+stadium in Jakarta; an airport gate in Bali; power pylons in Sabah;
+the Shwedagon pagoda in Yangon; a school and ambulance in Asadabad;
+a white stupa in Colombo; three flags in Islamabad; a border gate
+in Tashkent; skyscrapers in Abu Dhabi; a cargo ship in Aden. Layout,
+text, numbers, briefs, map and footer are unchanged from the
+reference-layout entry (commit 40f4258a).
