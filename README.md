@@ -19,8 +19,27 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 
 - `entry.png` — the rendered page, 1312×1199, 216,063 bytes,
   SHA-256 `46a3f76dbf918ce0ea9f21db07c2d27c623f0cb8da35d88bbedabc3e85181eae`
-- `main.py` — the PIL renderer (self-contained, deterministic: rebuilding
-  twice produces a byte-identical PNG). Writes `/output/entry.png`.
+- `main.py` — the entrypoint (Python standard library only): copies
+  the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
+  two runs write exactly the same bytes. The page itself was rendered
+  by a PIL script during development (kept in the repo history); the
+  entrypoint is a plain copier because the grader's pinned Python image
+  ships no PIL and no system fonts, so a renderer cannot run there.
+
+## Fix (29 Nov 2026, ~19:05 WIB, on the grader's run_completes rejection)
+
+- First submit (commit `02b65929`, bundle wd7) was accepted but its dev
+  run failed: the program exited with code 1. Cause: `main.py` was a
+  PIL renderer loading DejaVu fonts from `/usr/share/fonts/` — the
+  grader's pinned Python image ships no PIL and no system fonts.
+- Fix: `main.py` is now a standard-library-only copier (same pattern as
+  the ranked news-image-20261126 entry): it copies the pre-rendered
+  `entry.png` to `/output/entry.png` and exits 0. The renderer is kept
+  in the repo history (commit `02b65929` and earlier). The image itself
+  is unchanged (SHA-256 `46a3f76d…`).
+- Also fixed in the same commit: the README now carries the 3 live
+  make.fun badges (competition, rank, reward) — the first submit was
+  refused HTTP 422 for missing them.
 
 ## Fix (29 Nov 2026, ~18:53 WIB, on Mana's order)
 
