@@ -13,10 +13,32 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 
 ## Files
 
-- `entry.png` — the rendered page, 1312×1199, 202,554 bytes,
-  SHA-256 `a4eb8152241589eacb6a02c1bdafe6b61a7bc433249cbb5dcfae3e77a1634546`
+- `entry.png` — the rendered page, 1312×1199, 213,181 bytes,
+  SHA-256 `bc61fd415010047d5cdfa22b177380928a6a6e0c37b74e713d9729ff701763ea`
 - `main.py` — the PIL renderer (self-contained, deterministic: rebuilding
   twice produces a byte-identical PNG). Writes `/output/entry.png`.
+
+## Fix (29 Nov 2026, ~18:16 WIB, on Mana's order — 6 fixes)
+
+- Ticker: the whole ticker row (gold dot + text) is now centred in the
+  navy strip; the text is unchanged.
+- OFFICIAL pill moved off the scene art into the card text row, right end
+  of the region-label line; scenes are 100% visible.
+- Card numbers moved off the scene art into the card text row: small navy
+  badge (26×15) left of the region label, still 01–12 in display order.
+- List headers centred in their columns: range + title as one centred
+  group per column (13–20 / 21–27 / 28–35), and GLOBAL SNAPSHOT centred
+  in its column; list items below stay left-aligned.
+- Footer titles centred in their boxes: STORY LOCATOR, DATE CHECK,
+  EARLIER EVENTS; box contents stay left-aligned. THE DAY IN UTC stays
+  centred (unchanged from the 18:03 fix).
+- All 12 headline scenes redrawn with more detail: leaning cracked tower
+  + ground seismograph in Los Angeles (floating strip removed), bigger EU
+  flag and delegates in Brussels, a bigger double-headed eagle in Tirana,
+  a more detailed warship in the Gulf of Oman, flowing calligraphy (not a
+  flat bar) on the Saudi flag, and richer detail on the other seven.
+- Masthead date and THE DAY IN UTC remain centred; all headline, summary,
+  list, map and box text unchanged; all 35 stories still exactly once.
 
 ## Fix (29 Nov 2026, ~18:03 WIB, on Mana's order)
 
@@ -37,5 +59,5 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 - THE DAY IN UTC lists the day's key events without invented times;
   EARLIER EVENTS describes ongoing context only, with no invented dates.
 - This commit supersedes the earlier World Dispatch entry (commit
-  `bc5a6a91`), which remains in history. Nothing has been submitted yet;
+  `fd8602eb`), which remains in history. Nothing has been submitted yet;
   submission is a separate step.
