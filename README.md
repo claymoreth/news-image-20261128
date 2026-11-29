@@ -1,46 +1,31 @@
-# The World in One Day — Saturday 28 November 2026
+# World Dispatch — Saturday 28 November 2026: The World in One Day
 
-[![news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128)
-[![Rank](https://make.fun/badge/news-image-20261128/claymoreth/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128)
-[![Reward](https://make.fun/badge/news-image-20261128/claymoreth/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128)
+Entry for [make.fun news-image-20261128](https://make.fun/bounty/news-image-20261128)
+($100, top 50; deadline Monday 30 November 2026 07:00 WIB).
 
-One 1024x1024 page summing up Saturday 28 November 2026 in a single
-image: 35 dated stories across 7 regions, all from Mana's 28 Nov
-summary.
+One 1312×1199 newspaper front page summing up the day's world news in
+**35 stories across 7 regions** (outside Indonesia), from Mana's 28 Nov 2026
+summary. Layout follows the World Dispatch example of Friday 27 November
+2026: masthead + navy ticker, a 4×3 grid of featured cards with drawn
+scenes, three numbered story lists (13–20, 21–27, 28–35), a GLOBAL SNAPSHOT
+world map, a STORY LOCATOR map with numbered pins, THE DAY IN UTC / DATE
+CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 
-- 19.6 million Taiwanese vote in nine-in-one local elections,
-  shadowed by foreign AI disinformation, alongside a referendum on
-  restarting a nuclear power plant.
-- EU leaders deadlock over a €1.78 trillion seven-year budget and a
-  €45 billion loan for Ukraine after more than 12 hours of talks.
-- Houthi missiles and drones target Saudi Arabia, including toward
-  Riyadh; most are intercepted.
+## Files
 
-Reference layout — newspaper "Friday 27 November 2026": the
-reference front page Mana sent on 29 Nov 2026 ("gunakan layout ini
-saja, harus 100% sama"), rebuilt with Mana's 35 stories from
-Saturday 28 November 2026. Masthead across the top, big date line
-below it, a news ticker strip, region tabs with story counts, a
-"THE DAY IN WIB" time strip, hero stories 1–3, a "THE DAY IN
-NUMBERS" sidebar, story cards 4–13, briefs 14–35 in a column on the
-LEFT, the "WHERE IT HAPPENED" world map on the RIGHT, and a DATE
-CHECK footer. Headline numbers and map pins follow display order
-(hero 1–3, cards 4–13, briefs 14–35). Built deterministically with
-PIL (`main.py` draws the page itself); `main.py` writes
-`/output/entry.png`.
+- `entry.png` — the rendered page, 1312×1199, 202,542 bytes,
+  SHA-256 `f2354e8c5b55d78b79759d908fdac9490ae09290a819329c8106e165968d11e6`
+- `main.py` — the PIL renderer (self-contained, deterministic: rebuilding
+  twice produces a byte-identical PNG). Writes `/output/entry.png`.
 
-This replaces Variant A (MAGAZINE COVER, commit 35da2f0) and the
-v2 7-region band layout: Mana cancelled all three variants on
-29 Nov 2026 and ordered this reference layout instead.
+## Notes
 
-Scene redraw (29 Nov 2026, on Mana's order "dari 13 headline, ganti
-semua gambar headline nya"): all 13 headline scenes (heroes 1–3 +
-cards 4–13) were redrawn in detail — a correct Taiwan flag with a
-12-ray sun, ballot box and voter queue in Taipei; the EU stars and a
-hemicycle in Brussels; a night skyline with missiles in Riyadh; a
-stadium in Jakarta; an airport gate in Bali; power pylons in Sabah;
-the Shwedagon pagoda in Yangon; a school and ambulance in Asadabad;
-a white stupa in Colombo; three flags in Islamabad; a border gate
-in Tashkent; skyscrapers in Abu Dhabi; a cargo ship in Aden. Layout,
-text, numbers, briefs, map and footer are unchanged from the
-reference-layout entry (commit 40f4258a).
+- All 35 stories appear exactly once, numbered in display order:
+  featured 1–12, then lists 13–20, 21–27, 28–35.
+- Sources line is honest: "Sources: Mana's 28 Nov summary · Scenes are
+  drawn illustrations, not photographs." No wire agency is claimed.
+- THE DAY IN UTC lists the day's key events without invented times;
+  EARLIER EVENTS describes ongoing context only, with no invented dates.
+- This commit supersedes the earlier reference-layout entry (commit
+  `dd5662b2`), which remains in history. Nothing has been submitted yet;
+  submission is a separate step.
