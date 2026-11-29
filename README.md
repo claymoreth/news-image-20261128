@@ -7,7 +7,7 @@
 Entry for [make.fun news-image-20261128](https://make.fun/bounty/news-image-20261128)
 ($100, top 50; deadline Monday 30 November 2026 07:00 WIB).
 
-One 1312×1199 newspaper front page summing up the day's world news in
+One 1024×936 newspaper front page summing up the day's world news in
 **35 stories across 7 regions** (outside Indonesia), from Mana's 28 Nov 2026
 summary. Layout follows the World Dispatch example of Friday 27 November
 2026: masthead + navy ticker, a 4×3 grid of featured cards with drawn
@@ -17,14 +17,38 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 
 ## Files
 
-- `entry.png` — the rendered page, 1312×1199, 216,063 bytes,
-  SHA-256 `46a3f76dbf918ce0ea9f21db07c2d27c623f0cb8da35d88bbedabc3e85181eae`
+- `entry.png` — the rendered page, 1024×936, 650,277 bytes,
+  SHA-256 `3bb746e1c5a6ba68207a8bda46b418d395898cd37b4e647f0f70224611ed706a`
 - `main.py` — the entrypoint (Python standard library only): copies
   the pre-rendered `entry.png` to `/output/entry.png`. Deterministic:
   two runs write exactly the same bytes. The page itself was rendered
   by a PIL script during development (kept in the repo history); the
   entrypoint is a plain copier because the grader's pinned Python image
   ships no PIL and no system fonts, so a renderer cannot run there.
+
+## Fix (29 Nov 2026, ~19:15 WIB, on Mana's order — resize to fit the 1024×1024 gate)
+
+- The submitted WD entry (submission `01a22731`, claim
+  `AF-RFZH8-J9PE2-99V9R-3JPJG`, stage `scored`, round 2, commit
+  `576dd830`) passed all 29 site checks but its `judge_state` is
+  `gate_failed`: the judge will not score it, so it cannot win. The
+  only failing gate row is dimensions — `entry.png` was 1312×1199,
+  over the competition's 1024×1024 limit (width +288 px, height
+  +175 px).
+- Fix (Mana chose option 2, "pilih 2 kita liat", 29 Nov ~19:14 WIB):
+  proportional downscale of `entry.png` 1312×1199 → **1024×936**
+  (scale 1024/1312 = 0.7805, LANCZOS, script
+  `resize-wd9.py` in the work dir). Width 1024 ≤ 1024, height 936 ≤
+  1024, file 650,277 bytes ≤ 1,048,576 — the gate now passes. Text
+  shrinks ~22% (card headlines ~12 px → ~9.4 px, list items ~11 px →
+  ~8.6 px, masthead 34–52 px → ~26–40 px) but stays readable: verified
+  at 2× zoom (masthead, cards row 1, lists 13–35, footer boxes) — all
+  headlines, list items and box text legible, no text broken or lost.
+- Layout and content are otherwise identical to the 1312×1199 version:
+  same masthead, ticker, 12 cards, 3 lists, 2 maps, footer boxes; all
+  35 stories exactly once, in display order. `main.py` (stdlib-only
+  copier) is unchanged — it copies `entry.png` whatever its size.
+  Deterministic: two downscale runs are byte-identical.
 
 ## Fix (29 Nov 2026, ~19:05 WIB, on the grader's run_completes rejection)
 
@@ -115,6 +139,8 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
   drawn illustrations, not photographs." No wire agency is claimed.
 - THE DAY IN UTC lists the day's key events without invented times;
   EARLIER EVENTS describes ongoing context only, with no invented dates.
-- This commit supersedes the earlier World Dispatch fix (commit
-  `374a9f08`), which remains in history. Nothing has been submitted yet;
-  submission is a separate step.
+- This commit supersedes the submitted World Dispatch entry (commit
+  `576dd830`, submission `01a22731`, stage `scored`, round 2) whose
+  judge gate failed on dimensions. This resize is the round 3
+  candidate; it is NOT submitted yet — submission only on Mana's fresh
+  GAS SUBMIT after prereview.
