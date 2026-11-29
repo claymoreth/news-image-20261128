@@ -13,10 +13,20 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
 
 ## Files
 
-- `entry.png` — the rendered page, 1312×1199, 202,542 bytes,
-  SHA-256 `f2354e8c5b55d78b79759d908fdac9490ae09290a819329c8106e165968d11e6`
+- `entry.png` — the rendered page, 1312×1199, 202,554 bytes,
+  SHA-256 `a4eb8152241589eacb6a02c1bdafe6b61a7bc433249cbb5dcfae3e77a1634546`
 - `main.py` — the PIL renderer (self-contained, deterministic: rebuilding
   twice produces a byte-identical PNG). Writes `/output/entry.png`.
+
+## Fix (29 Nov 2026, ~18:03 WIB, on Mana's order)
+
+- Masthead date "Saturday 28 November 2026" moved from right-aligned to
+  centred across the full page width (x = 241.2, font still DejaVu Serif
+  Bold 52 — no shrink needed; 18 px clear of the World Dispatch globe).
+- "THE DAY IN UTC" title centred inside its box ("THE DAY" x = 541.1,
+  "IN UTC" x = 548.6); the four event items below stay left-aligned.
+- Nothing else moved: pixel-diff against the previous render shows zero
+  changed pixels outside the masthead band and the UTC title zone.
 
 ## Notes
 
@@ -26,6 +36,6 @@ CHECK / EARLIER EVENTS boxes, and a navy sources strip.
   drawn illustrations, not photographs." No wire agency is claimed.
 - THE DAY IN UTC lists the day's key events without invented times;
   EARLIER EVENTS describes ongoing context only, with no invented dates.
-- This commit supersedes the earlier reference-layout entry (commit
-  `dd5662b2`), which remains in history. Nothing has been submitted yet;
+- This commit supersedes the earlier World Dispatch entry (commit
+  `bc5a6a91`), which remains in history. Nothing has been submitted yet;
   submission is a separate step.

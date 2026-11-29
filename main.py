@@ -765,8 +765,8 @@ def main():
     globe_logo(d, 202, 38, 21)
     date = "Saturday 28 November 2026"
     f_date = font(SERIF_B, 52)
-    d.text((W - M - d.textlength(date, font=f_date), 12), date,
-           font=f_date, fill=NAVY)
+    dw = d.textlength(date, font=f_date)
+    d.text(((W - dw) / 2, 12), date, font=f_date, fill=NAVY)
     d.line([M, 80, W - M, 80], fill=NAVY, width=2)
 
     # 2. Ticker
@@ -854,8 +854,11 @@ def main():
     utc_x, utc_w = 452, 250
     d.rectangle([utc_x, fy, utc_x + utc_w, fy + fh], fill=CREAM,
                 outline=(200, 190, 170), width=1)
-    d.text((utc_x + 10, fy + 12), "THE DAY", font=font(SANS_B, 15), fill=NAVY)
-    d.text((utc_x + 10, fy + 30), "IN UTC", font=font(SANS_B, 15), fill=NAVY)
+    f_utc = font(SANS_B, 15)
+    d.text((utc_x + (utc_w - d.textlength("THE DAY", font=f_utc)) / 2, fy + 12),
+           "THE DAY", font=f_utc, fill=NAVY)
+    d.text((utc_x + (utc_w - d.textlength("IN UTC", font=f_utc)) / 2, fy + 30),
+           "IN UTC", font=f_utc, fill=NAVY)
     uy = fy + 58
     for item in UTC_ITEMS:
         d.ellipse([utc_x + 12, uy + 4, utc_x + 18, uy + 10], fill=RED)
