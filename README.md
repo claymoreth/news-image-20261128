@@ -1,5 +1,9 @@
 # World Dispatch — Saturday 28 November 2026: The World in One Day
 
+[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![rank](https://make.fun/badge/news-image-20261128/claymoreth/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![reward](https://make.fun/badge/news-image-20261128/claymoreth/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+
 Entry for [make.fun news-image-20261128](https://make.fun/bounty/news-image-20261128)
 ($100, top 50; deadline Monday 30 November 2026 07:00 WIB).
 
