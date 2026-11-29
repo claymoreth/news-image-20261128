@@ -16,8 +16,15 @@ summary.
 - Houthi missiles and drones target Saudi Arabia, including toward
   Riyadh; most are intercepted.
 
-Layout v2 — seven horizontal bands, one per region: a large scene
-for each region's lead story, plus all five of the region's stories
-listed, numbered 1–35 in display order. Built deterministically
-with PIL (`build_20261128_v2.py`); `main.py` copies `entry.png` to
-`/output/entry.png`.
+Variant A — MAGAZINE COVER: one big flat scene of Taiwan's local
+elections across the top half under the masthead, with the Taiwan
+headline in a dark strip across the scene; stories 2–35 as a numbered
+two-column list below (left 2–18, right 19–35), headline plus one short
+summary line each, in the order of Mana's summary. No map, no card
+grid, no region bands. Built deterministically with PIL (`main.py`
+draws the page itself); `main.py` writes `/output/entry.png`.
+
+This is variant A of three layouts built for this competition on
+Mana's order ("buat ketiganya", 29 Nov 2026): A MAGAZINE COVER, B
+WORLD DISPATCH, C MOSAIC — each packaged as its own commit on this
+repo, so Mana can pick one to submit.
